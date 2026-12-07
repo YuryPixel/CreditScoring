@@ -1,0 +1,96 @@
+<!-- Окно ввода (редактирования) кредитной заявки.
+     Слева — форма ввода, справа — результат расчёта скоринга.
+     Источник данных (DataContext) — EditViewModel, его задаёт класс Dialogs. -->
+<Window x:Class="CreditScoring.Views.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Кредитная заявка" Width="1000" Height="640"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <DockPanel Margin="8">
+        <!-- ===== Кнопки внизу окна ===== -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Рассчитать" Command="{Binding CalculateCommand}" />
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" FontWeight="Bold" />
+            <Button Content="Отмена" Command="{Binding CancelCommand}" />
+        </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="520" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Форма ввода: подписи в первом столбце, поля во втором ===== -->
+            <Grid Grid.Column="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="230" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Клиент -->
+                <TextBlock Grid.Row="0" Text="Фамилия *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding LastName}" />
+                <TextBlock Grid.Row="1" Text="Имя *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding FirstName}" />
+                <TextBlock Grid.Row="2" Text="Отчество" VerticalAlignment="Center" />
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding MiddleName}" />
+                <TextBlock Grid.Row="3" Text="Дата рождения *" VerticalAlignment="Center" />
+                <DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{Binding BirthDate}" Margin="3" />
+                <TextBlock Grid.Row="4" Text="Паспорт (MP1234567) *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Passport}" />
+                <TextBlock Grid.Row="5" Text="Семейное положение" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding MaritalStatuses}" SelectedItem="{Binding MaritalStatus}" />
+                <TextBlock Grid.Row="6" Text="Иждивенцев, чел." VerticalAlignment="Center" />
+                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Dependents}" />
+                <TextBlock Grid.Row="7" Text="Образование" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="7" Grid.Column="1" ItemsSource="{Binding Educations}" SelectedItem="{Binding Education}" />
+
+                <!-- Работа и доход -->
+                <TextBlock Grid.Row="8" Text="Тип занятости" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="8" Grid.Column="1" ItemsSource="{Binding EmploymentTypes}" SelectedItem="{Binding EmploymentType}" />
+                <TextBlock Grid.Row="9" Text="Стаж на текущем месте, мес. *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Experience}" />
+                <TextBlock Grid.Row="10" Text="Подтверждённый доход, руб./мес. *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding Income}" />
+                <TextBlock Grid.Row="11" Text="Платежи по другим кредитам, руб." VerticalAlignment="Center" />
+                <TextBox Grid.Row="11" Grid.Column="1" Text="{Binding OtherPayments}" />
+
+                <!-- Кредитная история -->
+                <TextBlock Grid.Row="12" Text="Класс Кредитного регистра" VerticalAlignment="Center" />
+                <ComboBox Grid.Row="12" Grid.Column="1" ItemsSource="{Binding CreditClasses}" SelectedItem="{Binding CreditClass}" />
+                <TextBlock Grid.Row="13" Text="Макс. просрочка за 24 мес., дней" VerticalAlignment="Center" />
+                <TextBox Grid.Row="13" Grid.Column="1" Text="{Binding MaxOverdueDays}" />
+
+                <!-- Флажки -->
+                <StackPanel Grid.Row="14" Grid.Column="1" Margin="3">
+                    <CheckBox Content="Есть текущая просрочка" IsChecked="{Binding HasCurrentOverdue}" />
+                    <CheckBox Content="Недвижимость в собственности" IsChecked="{Binding HasRealEstate}" />
+                    <CheckBox Content="Зарплатный клиент банка" IsChecked="{Binding IsSalaryClient}" />
+                </StackPanel>
+
+                <!-- Параметры кредита -->
+                <TextBlock Grid.Row="15" Text="Сумма кредита, руб. *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="15" Grid.Column="1" Text="{Binding Amount}" />
+                <TextBlock Grid.Row="16" Text="Срок, мес. *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="16" Grid.Column="1" Text="{Binding Term}" />
+                <TextBlock Grid.Row="17" Text="Ставка, % годовых *" VerticalAlignment="Center" />
+                <TextBox Grid.Row="17" Grid.Column="1" Text="{Binding Rate}" />
+            </Grid>
+
+            <!-- ===== Результат расчёта ===== -->
+            <GroupBox Grid.Column="1" Header="Результат скоринга" Margin="10,0,0,0">
+                <TextBox Text="{Binding ResultText, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                         FontFamily="Consolas" FontSize="12" VerticalScrollBarVisibility="Auto" BorderThickness="0" />
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>

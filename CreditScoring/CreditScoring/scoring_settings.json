@@ -1,0 +1,13 @@
+{
+  "BaseScore": 200,
+  "ScoreAtOdds": 600,
+  "Odds": 50,
+  "Pdo": 50,
+  "ApproveFrom": 560,
+  "ReworkFrom": 480,
+  "SubsistenceMinimum": 535.70,
+  "MaxPdn": 40,
+  "MinAge": 21,
+  "MaxAgeAtEnd": 70,
+  "MinExperienceMonths": 3
+}
